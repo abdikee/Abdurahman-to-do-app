@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>To Do App</title>
+    <!-- Use Inter & Poppins for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="site-body">
+    <header class="site-header">
+      <div class="site-brand" data-editable="site-brand">To Do App</div>
+      <div class="site-meta" data-editable="site-meta">Abdurahman's To-Do List</div>
+    </header>
+
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand" data-editable="sidebar-brand">To-Do List</div>
+        <nav class="lists" aria-label="Task Lists">
+          <h4 id="lists-title" data-editable="lists-title">MY LISTS</h4>
+          <ul aria-labelledby="lists-title">
+            <li data-list="all" class="active" aria-current="page">All Tasks <span class="badge">0</span></li>
+            <li data-list="personal">Personal <span class="badge">0</span></li>
+            <li data-list="grocery">Other List <span class="badge">0</span></li>
+          </ul>
+        </nav>
+
+        <section class="calendar-short" aria-labelledby="calendar-title">
+          <h4 id="calendar-title" data-editable="calendar-title">CALENDAR</h4>
+          <div class="accounts"></div>
+        </section>
+
+        <section class="tags" aria-labelledby="tags-title">
+          <h4 id="tags-title" data-editable="tags-title">TAGS</h4>
+          <ul aria-labelledby="tags-title">
+            <li data-tag="important"><span class="tag important"></span>Important</li>
+            <li data-tag="critical"><span class="tag critical"></span>Critical</li>
+            <li data-tag="backlog"><span class="tag backlog"></span>Backlog</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main id="main-content" class="main">
+        <header class="main-header" aria-labelledby="selected-date">
+          <div class="agenda-head">
+            <h2 id="selected-date">Agenda</h2>
+            <div class="controls">
+              <nav class="filters" aria-label="Task Filters">
+                <button data-filter="all" class="filter active" aria-pressed="true" aria-controls="task-list">All</button>
+                <button data-filter="active" class="filter" aria-pressed="false" aria-controls="task-list">Active</button>
+                <button data-filter="completed" class="filter" aria-pressed="false" aria-controls="task-list">Completed</button>
+              </nav>
+              <div class="bulk-actions">
+                <button id="clear-all-btn" class="action-button" title="Clear all tasks">Clear All</button>
+                <button id="clear-tags-btn" class="action-button" title="Remove all tags from tasks">Clear Tags</button>
+                
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="tasks" aria-labelledby="tasks-today-title">
+          <div class="list-card">
+            <h3 id="tasks-today-title">Today</h3>
+            <form id="task-form" class="task-form" autocomplete="off" aria-labelledby="tasks-today-title">
+              <label for="task-input" class="sr-only">New Task</label>
+              <input id="task-input" placeholder="Click to quickly add a task" aria-describedby="task-submit" />
+                <select id="task-tag" aria-label="Tag">
+                  <option value="">No tag</option>
+                  <option value="important">Important</option>
+                  <option value="critical">Critical</option>
+                  <option value="backlog">Backlog</option>
+                </select>
+              <button id="task-submit" type="submit">Add</button>
+            </form>
+
+            <div class="task-list-wrap">
+              <ul id="task-list" class="task-list" aria-live="polite" role="list"></ul>
+            </div>
+          </div>
+
+          <div class="list-card" aria-labelledby="tasks-upcoming-title">
+            <h3 id="tasks-upcoming-title">Task Added</h3>
+            <div class="task-list-wrap">
+              <ul id="tomorrow-list" class="task-list" role="list"></ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="calendar" aria-labelledby="month-label">
+        <div class="month-header">
+          <button id="prev-month" class="nav-month" aria-label="Previous Month">⟨</button>
+          <div class="month" id="month-label">Month</div>
+          <button id="next-month" class="nav-month" aria-label="Next Month">⟩</button>
+        </div>
+
+        <div id="calendar-root" class="month-grid" role="grid" aria-label="Calendar"></div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year"></span> Created by Abdurahman (ABDIKE)</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
